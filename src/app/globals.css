@@ -848,6 +848,20 @@ button:focus-visible, input:focus-visible {
 .results-stats strong { font-family: var(--font-serif), serif; font-size: 31px; }
 .results-stats span { color: var(--muted); font-size: 11px; }
 
+.journey-group + .journey-group { margin-top: 22px; }
+.journey-group h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-align: left;
+  text-transform: uppercase;
+}
+.journey-group h2 span { color: var(--muted); }
+.journey-empty { margin: 0; padding: 12px 16px; color: var(--muted); font-size: 13px; }
 .journey-list { background: var(--white); border: 1px solid var(--line); text-align: left; }
 .journey-list > div {
   display: grid;
@@ -861,6 +875,7 @@ button:focus-visible, input:focus-visible {
 .journey-list strong { font-size: 13px; }
 .journey-list small { color: var(--muted); margin-top: 2px; }
 .journey-list > div > b { font-size: 13px; color: var(--blue); }
+.journey-list > div > b.journey-missed { color: var(--muted); font-weight: 600; }
 .result-mark { width: 8px; height: 8px; border-radius: 50%; background: #9ba3a1; }
 .result-mark--correct { background: var(--birth); }
 
