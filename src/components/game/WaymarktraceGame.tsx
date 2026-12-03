@@ -545,32 +545,44 @@ export function WaymarktraceGame() {
   const setupLabel = `${difficultyDetails[session.setup.difficulty].label} · ${themeLabel(session.setup)}`;
 
   if (screen === "results") {
-    const correct = session.results.filter((result) => result.resolution === "correct").length;
+    const won = session.results.filter((result) => result.resolution === "correct");
+    const lost = session.results.filter((result) => result.resolution !== "correct");
+    const journeyGroup = (title: string, items: typeof session.results, empty: string) => (
+      <div className="journey-group">
+        <h2>{title} <span>{items.length}</span></h2>
+        <div className="journey-list">
+          {items.length ? (
+            items.map((result) => {
+              const item = data.byId.get(result.figureId);
+              return item ? (
+                <div key={result.figureId}>
+                  <span className={`result-mark result-mark--${result.resolution}`} />
+                  <span><strong>{item.name}</strong><small>{item.birthLocation.name} → {item.deathLocation.name}</small></span>
+                  <b className={result.resolution === "correct" ? undefined : "journey-missed"}>{result.resolution === "correct" ? result.score : result.resolution === "skipped" ? "Skipped" : "Revealed"}</b>
+                </div>
+              ) : null;
+            })
+          ) : (
+            <p className="journey-empty">{empty}</p>
+          )}
+        </div>
+      </div>
+    );
     return frame(
       <main className="results-screen">
         <section className="results-card">
           <p className="kicker">{newBest ? "New best score" : "Expedition complete"}</p>
-          <h1>{session.score} points</h1>
+          <h1>{won.length} of {session.results.length} right</h1>
           <p className="results-lede">
-            You identified {correct} of {session.results.length} historical figures · {setupLabel}.
+            {session.score} points · {setupLabel}
           </p>
           <div className="results-stats">
             <div><strong>{getAccuracy(session)}%</strong><span>Accuracy</span></div>
             <div><strong>{session.bestStreak}</strong><span>Best streak</span></div>
             <div><strong>{session.results.reduce((sum, item) => sum + item.incorrectGuesses, 0)}</strong><span>Wrong guesses</span></div>
           </div>
-          <div className="journey-list">
-            {session.results.map((result) => {
-              const item = data.byId.get(result.figureId);
-              return item ? (
-                <div key={result.figureId}>
-                  <span className={`result-mark result-mark--${result.resolution}`} />
-                  <span><strong>{item.name}</strong><small>{item.birthLocation.name} → {item.deathLocation.name}</small></span>
-                  <b>{result.score}</b>
-                </div>
-              ) : null;
-            })}
-          </div>
+          {journeyGroup("Got right", won, "None this time.")}
+          {journeyGroup("Missed", lost, "A clean sweep.")}
           <div className="results-actions">
             <button className="primary-action" type="button" onClick={() => startGame(session.setup)}>Play again</button>
             <button className="secondary-action" type="button" onClick={() => openScreen("home")}>Change setup</button>
